@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Records - Home{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-5">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Add a New Record</h5>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="mb-3">
+            {{ form.title.label_tag }} 
+            {{ form.title }}
+            {% for error in form.title.errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+          <div class="mb-3">
+            {{ form.description.label_tag }}
+            {{ form.description }}
+            {% for error in form.description.errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+          <button type="submit" class="btn btn-primary">Add Record</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-3">All Records</h5>
+        {% if records %}
+          <ul class="list-group">
+            {% for rec in records %}
+              <li class="list-group-item">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <strong>{{ rec.title }}</strong>
+                    {% if rec.description %}
+                      <div class="text-muted">{{ rec.description }}</div>
+                    {% endif %}
+                  </div>
+                  <small class="text-muted">
+                    {{ rec.created_at|date:"Y-m-d H:i" }}
+                  </small>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted mb-0">No records yet. Add your first one!</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
